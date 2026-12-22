@@ -5,8 +5,8 @@
 <h1 align="center">龙虾脑手机操纵电脑小插件</h1>
 
 <p align="center">
-  <strong>手机上说想做什么，Mac 做完把结果发回来。</strong><br>
-  用手机浏览器播放电影、加入腾讯会议或发起快速会议。每次动手前，都由你点一次确认。
+  <strong>手机发指令，Mac 执行后回传结果。</strong><br>
+  在手机浏览器里确认，让 Mac 播放电影、加入腾讯会议或发起快速会议。
 </p>
 
 <p align="center">
@@ -49,9 +49,7 @@
 
 <p align="center">
   <img src="docs/assets/phone.png" width="31%" alt="第一步，在手机输入我想看一部热门电影，点核对指令">
-  &nbsp;
   <img src="docs/assets/confirm.png" width="31%" alt="第二步，核对片源与播放方式，点确认播放">
-  &nbsp;
   <img src="docs/assets/result.png" width="31%" alt="第三步，手机收到播放结果与片名">
 </p>
 
