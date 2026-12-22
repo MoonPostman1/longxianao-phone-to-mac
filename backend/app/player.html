@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; media-src https://archive.org https://*.archive.org; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"
+    />
+    <title>龙虾脑 · 热门电影</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+        background: #151619;
+        color: #fcfaf4;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+      }
+      main {
+        width: min(1360px, 94vw);
+        margin: auto;
+        height: 100dvh;
+        display: grid;
+        grid-template-rows: auto minmax(0, 1fr) auto;
+      }
+      header,
+      footer,
+      .brand,
+      .status {
+        display: flex;
+        align-items: center;
+      }
+      header,
+      footer {
+        justify-content: space-between;
+        padding: 20px 2px;
+        gap: 18px;
+      }
+      .brand {
+        font-weight: 700;
+        gap: 10px;
+        font-size: 19px;
+      }
+      .brand svg {
+        width: 30px;
+        height: 30px;
+      }
+      .channel {
+        font-size: 14px;
+        color: #c0bebc;
+        font-weight: 450;
+        border-left: 1px solid #48484a;
+        margin-left: 8px;
+        padding-left: 16px;
+      }
+      .status {
+        font-size: 14px;
+        color: #e9dfcc;
+        gap: 9px;
+        flex-shrink: 0;
+      }
+      .status::before {
+        content: "";
+        background: #e6b270;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+      }
+      body[data-stage="playing"] .status {
+        color: #89e1bc;
+      }
+      body[data-stage="playing"] .status::before {
+        background: #57d69d;
+      }
+      body[data-stage="failed"] .status::before {
+        background: #f07966;
+      }
+      section {
+        border-radius: 16px;
+        overflow: hidden;
+        position: relative;
+        background: #050506;
+        box-shadow: 0 0 0 1px #303135;
+      }
+      video {
+        height: 100%;
+        width: 100%;
+        display: block;
+        object-fit: contain;
+      }
+      .cover {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        place-content: center;
+        text-align: center;
+        justify-items: center;
+        gap: 18px;
+        background: radial-gradient(ellipse at center, #2a2828, #0d0e10 72%);
+        padding: 24px;
+      }
+      .cover[hidden] {
+        display: none;
+      }
+      .reel {
+        border: 3px solid #494648;
+        border-top-color: #ff7058;
+        border-radius: 50%;
+        width: 48px;
+        height: 48px;
+        animation: turn 1.3s linear infinite;
+      }
+      @keyframes turn {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      body[data-stage="failed"] .reel {
+        display: none;
+      }
+      h1,
+      h2,
+      p {
+        margin: 0;
+      }
+      h1 {
+        font-size: clamp(20px, 2.3vw, 30px);
+        font-weight: 600;
+        letter-spacing: -0.02em;
+        overflow-wrap: anywhere;
+      }
+      h2 {
+        font-weight: 600;
+        font-size: clamp(18px, 2.2vw, 26px);
+        max-width: 28em;
+      }
+      p {
+        font-size: 14px;
+        color: #aaaab1;
+        line-height: 1.6;
+      }
+      footer p {
+        margin-top: 6px;
+      }
+      footer > p {
+        flex-shrink: 0;
+        text-align: right;
+      }
+      @media (max-width: 700px), (max-height: 440px) {
+        header,
+        footer {
+          padding: 12px 0;
+        }
+        .channel,
+        footer > p {
+          display: none;
+        }
+        footer p {
+          font-size: 12px;
+        }
+      }
+    </style>
+  </head>
+  <body data-stage="search">
+    <main>
+      <header>
+        <div class="brand">
+          <svg viewBox="0 0 34 34" fill="none" aria-hidden="true">
+            <rect width="34" height="34" rx="10" fill="#eb513b" />
+            <path d="M14 11v12l10-6z" fill="white" />
+            <path
+              d="M7 8v3m0 4v4m0 4v3m20-18v3m0 4v4m0 4v3"
+              stroke="#ffc5b7"
+              stroke-width="2.4"
+              stroke-linecap="round"
+            /></svg
+          >龙虾脑<span class="channel">热门电影</span>
+        </div>
+        <div class="status" role="status">搜索中</div>
+      </header>
+      <section>
+        <video controls playsinline muted preload="none" aria-label="电影播放器"></video>
+        <div class="cover">
+          <div class="reel"></div>
+          <h2>正在搜索热门电影</h2>
+          <p id="detail">按下载量从高到低查找公开的经典喜剧</p>
+        </div>
+      </section>
+      <footer>
+        <div>
+          <h1>经典喜剧</h1>
+          <p>Internet Archive　·　电影馆藏</p>
+        </div>
+        <p>默认静音　可在播放器中开启声音</p>
+      </footer>
+    </main>
+    <script>
+      "use strict";
+      const video = document.querySelector("video");
+      const cover = document.querySelector(".cover");
+      const statusText = document.querySelector(".status");
+      function stage(key, text) {
+        document.body.dataset.stage = key;
+        statusText.textContent = text;
+      }
+      function showFailure(message) {
+        stage("failed", "播放失败");
+        video.pause();
+        video.removeAttribute("src");
+        video.load();
+        cover.hidden = false;
+        document.querySelector("h2").textContent = message;
+        document.querySelector("#detail").textContent = "请回到手机选择重试或结束。";
+      }
+      function playFilm([title, url]) {
+        if (document.body.dataset.stage !== "search") return 0;
+        document.querySelector("h1").textContent = title;
+        document.querySelector("h2").textContent = "已找到影片，正在加载";
+        document.querySelector("#detail").textContent = title;
+        document.title = title + " · 龙虾脑";
+        stage("loading", "缓冲中");
+        return new Promise((resolve) => {
+          let settled = false,
+            playing = false,
+            first = null,
+            last = null,
+            samples = 0,
+            callback;
+          const timeout = setTimeout(() => finish(0), 30000);
+          function finish(ms) {
+            if (settled) return;
+            settled = true;
+            clearTimeout(timeout);
+            if (callback !== undefined) video.cancelVideoFrameCallback(callback);
+            if (ms > 0) stage("playing", "正在播放");
+            resolve(ms);
+          }
+          function reset() {
+            first = last = null;
+            samples = 0;
+          }
+          function frame(now, info) {
+            if (settled) return;
+            const rect = video.getBoundingClientRect();
+            const v = video.currentTime;
+            const visible =
+              !document.hidden &&
+              rect.width > 100 &&
+              rect.height > 75 &&
+              document.elementFromPoint(rect.x + rect.width / 2, rect.y + rect.height / 2) === video;
+            if (
+              !playing ||
+              !visible ||
+              video.currentSrc !== url ||
+              video.paused ||
+              video.seeking ||
+              video.ended ||
+              video.readyState < 2 ||
+              !video.videoWidth ||
+              video.playbackRate !== 1 ||
+              !Number.isFinite(video.duration) ||
+              video.duration < 600
+            ) {
+              reset();
+            } else {
+              if (
+                last &&
+                (info.mediaTime <= last.media || v < last.v || v - last.v > 0.8 || now - last.now > 1000)
+              )
+                reset();
+              const sample = { media: info.mediaTime, v, now };
+              first ??= sample;
+              last = sample;
+              samples++;
+              const delta = Math.min(v - first.v, info.mediaTime - first.media);
+              if (samples >= 5 && delta >= 1.2 && now - first.now >= 1100) {
+                finish(Math.round(delta * 1000));
+                return;
+              }
+            }
+            callback = video.requestVideoFrameCallback(frame);
+          }
+          video.addEventListener("playing", () => {
+            if (document.body.dataset.stage === "failed") return;
+            playing = true;
+            cover.hidden = true;
+            stage(settled ? "playing" : "checking", settled ? "正在播放" : "核实播放中");
+          });
+          for (const event of ["waiting", "pause", "seeking", "ended"]) {
+            video.addEventListener(event, () => {
+              playing = false;
+              reset();
+              if (document.body.dataset.stage === "failed") return;
+              if (event === "ended") stage("ended", "已结束");
+              else if (event === "pause") stage("paused", "已暂停");
+              else stage("loading", "缓冲中");
+            });
+          }
+          video.addEventListener("error", () => finish(0), { once: true });
+          document.addEventListener("visibilitychange", reset);
+          video.muted = true;
+          video.src = url;
+          callback = video.requestVideoFrameCallback(frame);
+          video.play().catch(() => finish(0));
+        });
+      }
+    </script>
+  </body>
+</html>

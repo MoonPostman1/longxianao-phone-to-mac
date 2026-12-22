@@ -1,0 +1,35 @@
+# Private configuration, runtime state, certificates and reports
+.env
+.env.*
+!.env.example
+data/
+*.pem
+*.cer
+*.crt
+*.key
+*.p12
+*.pfx
+*.db*
+*.sqlite*
+*.log
+*.har
+*.trace
+*.zip
+*.dmg
+
+# Local builds and caches
+*.app/
+.DS_Store
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.coverage
+node_modules/
+.next/
+frontend/out/
+frontend/next-env.d.ts
+*.tsbuildinfo
+.vscode/
+.idea/
